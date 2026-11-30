@@ -12,9 +12,10 @@ The **official portfolio** at [ptevsoh-alt.github.io/Enola-data-Portfolio](https
 - [M3 Knowledge Loop review](https://ptevsoh-alt.github.io/Enola-data-Portfolio/#/case/gtm/launch-knowledge-loop)
 - [Recruiter reading view](https://ptevsoh-alt.github.io/Enola-data-Portfolio/review/)
 
-## Current production release — 26 November 2026
+## Current production release — 30 November 2026
 
-- **Approved source `main` commit:** `0ce450daf773cdbefe57c7a548ff3ef086dcc727`.
+- **Approved source `main` commit:** `53797c70ce4d9e0a7ca76cc906907cc138bd5b3f`.
+- Baidu Analytics: production root only; exact user-supplied tracking script, no local preview or reviewer-page tracking. The prior source release `0ce450daf773cdbefe57c7a548ff3ef086dcc727` is preserved for rollback.
 - Brand wording-only anonymization: [source PR #40](https://github.com/ptevsoh-alt/Enola-data/pull/40). The PR photo remains the original file and loads eagerly on deep links. All original KV, PR, exhibition and video binaries are unchanged; 11 cases / 36 metrics are preserved.\n- Current content privacy revision: [PR #39](https://github.com/ptevsoh-alt/Enola-data/pull/39), validated with Chrome desktop/mobile and public-content privacy gate. It anonymizes the remaining named employer, corrects a misidentified visual, and preserves the video case and original TVC links. The 11 projects and 36 metrics are unchanged.
 - Initial complete-root source release: [PR #37](https://github.com/ptevsoh-alt/Enola-data/pull/37), including the earlier work from Brand PR [#32](https://github.com/ptevsoh-alt/Enola-data/pull/32), Video/IMC [#33](https://github.com/ptevsoh-alt/Enola-data/pull/33), and the ultimately revised M3 strategy [#36](https://github.com/ptevsoh-alt/Enola-data/pull/36).
 - Source PR #37 **removes** the unauthenticated M3 Campaign KV chapter, does **not** publish private R8 KV files, and replaces the fixed D+7/D+30 framework with the evidence-led Knowledge Loop. No invented sales, CPA/ROAS or validated learnings.
