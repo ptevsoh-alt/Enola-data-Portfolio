@@ -1,0 +1,8 @@
+node_modules/
+qa/
+.audit/
+docs/internal/
+public/
+source/
+*.local.*
+*.pdf

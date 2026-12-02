@@ -1,0 +1,18 @@
+#!/bin/sh
+# Pre-commit privacy guard: block qa/ process docs, PDFs, local paths, and internal refs.
+set -e
+
+staged=$(git diff --cached --name-only --diff-filter=ACM)
+for f in $staged; do
+  case "$f" in
+    qa/*|qa|docs/internal/*|*.pdf)
+      echo "BLOCKED by privacy pre-commit hook: forbidden path '$f'"
+      exit 1
+      ;;
+  esac
+done
+
+if git diff --cached -U0 | grep -E '([A-Z]:\\\\|/Users/|chatgpt\.com/c/|enola-marketing-skills)' >/dev/null 2>&1; then
+  echo "BLOCKED by privacy pre-commit hook: internal path or private source reference detected in staged diff."
+  exit 1
+fi

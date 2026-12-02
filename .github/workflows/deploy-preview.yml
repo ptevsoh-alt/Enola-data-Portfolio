@@ -11,9 +11,9 @@ on:
         description: "Source branch, tag, or commit SHA from ptevsoh-alt/Enola-data"
         required: false
         type: string
-        default: "53797c70ce4d9e0a7ca76cc906907cc138bd5b3f"
+        default: "060501e9859f369672db89d434df57e9310c83fa"
 
-# GitHub Pages project site is served from the repository-name path:
+# GitHub Pages project site is served from:
 # https://ptevsoh-alt.github.io/Enola-data-Portfolio/
 permissions:
   contents: read
@@ -28,16 +28,21 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout preview deployment configuration
+      - name: Checkout deployment configuration
         uses: actions/checkout@v4
 
-      - name: Checkout portfolio source
+      - name: Checkout private portfolio source (read-only deploy key)
         uses: actions/checkout@v4
         with:
           repository: ptevsoh-alt/Enola-data
-          ref: ${{ inputs.source_ref || '53797c70ce4d9e0a7ca76cc906907cc138bd5b3f' }}
+          ref: ${{ inputs.source_ref || '060501e9859f369672db89d434df57e9310c83fa' }}
+          ssh-key: ${{ secrets.ENOLA_DATA_DEPLOY_KEY }}
           path: source
           persist-credentials: false
+
+      - name: Enforce qa-free source boundary
+        run: |
+          test ! -e source/qa
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -52,6 +57,7 @@ jobs:
           npm ci
           npm test
           test -f site/index.html
+          test -f site/en/index.html
           test -f site/review/index.html
           test -f site/.nojekyll
 
@@ -85,7 +91,9 @@ jobs:
                   '<p>历史预览已归档，请访问<a href="../../">最新作品集</a>。</p>'
                   '</body></html>\n', encoding='utf-8')
           PY
+          test ! -e public/qa
           test -f public/.nojekyll
+          test -f public/en/index.html
           test -f public/review/index.html
           test -f public/assets/video/creator-staircase-7s.mp4
           test -f public/assets/video/creator-livingroom-7s.mp4
@@ -98,7 +106,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-visual-qa
-          path: source/qa/live-visual-audit.json
+          path: source/.audit/live-visual-audit.json
           if-no-files-found: warn
 
       - name: Gate final production root content before release
@@ -119,7 +127,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-
-      - name: Deploy sanitized portfolio root with video cases
+      - name: Deploy sanitized portfolio root (CN + EN + video cases)
         id: deployment
         uses: actions/deploy-pages@v4
