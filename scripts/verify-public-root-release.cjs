@@ -22,6 +22,8 @@ must(!fs.existsSync(path.join(out, "qa")), "Forbidden qa/ directory present in p
 const requiredFiles = [
   "index.html",
   "en/index.html",
+  "editorial-motion.css",
+  "editorial-motion.js",
   "projects.js",
   "growth.js",
   "data.js",
