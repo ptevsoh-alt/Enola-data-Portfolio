@@ -72,9 +72,10 @@ for (const file of textAssets) {
   must(!containsForbiddenDigest(body), "Redacted identifier digest matched in public artifact: " + rel);
   must(!/[A-Z]:[\\\/](?:Users|Documents|Projects)/i.test(body), "Private local path exposed in: " + rel);
   must(!/(?:chatgpt\.com\/c\/|enola-marketing-skills)/i.test(body), "Internal reference exposed in: " + rel);
+  const sanitized = body.replace(/enolahwong@gmail\.com/gi, "APPROVED_PUBLIC_EMAIL");
   must(
-    !/(?:[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|(?<![\d.])(?:\+?86[- ]?)?1[3-9]\d{9}(?!\d))/.test(body),
-    "Direct email/phone exposed in: " + rel,
+    !/(?:[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|(?<![\d.])(?:\+?86[- ]?)?1[3-9]\d{9}(?!\d))/.test(sanitized),
+    "Unapproved direct email/phone exposed in: " + rel,
   );
 }
 
@@ -125,6 +126,10 @@ for (const videoId of ["1xuDMGJbNw4RZt9nBuyLkjy7Hl6MZZm6y", "15m5TOYZh90NUqTmSbH
 for (const rel of [
   "assets/video/creator-staircase-7s.mp4",
   "assets/video/creator-livingroom-7s.mp4",
+  "assets/video/thanksgiving-tvc.mp4",
+  "assets/video/christmas-tvc.mp4",
+  "assets/projects/thanksgiving-tvc-poster.jpg",
+  "assets/projects/christmas-tvc-poster.jpg",
   "assets/projects/m3-yellow-main.webp",
   "assets/favicon.svg",
 ]) {
