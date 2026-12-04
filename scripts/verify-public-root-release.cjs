@@ -21,7 +21,6 @@ must(!fs.existsSync(path.join(out, "qa")), "Forbidden qa/ directory present in p
 // 2. Source-to-public byte parity for core portfolio pages
 const requiredFiles = [
   "index.html",
-  "en/index.html",
   "editorial-motion.css",
   "editorial-motion.js",
   "projects.js",
@@ -80,14 +79,13 @@ for (const file of textAssets) {
 }
 
 const index = fs.readFileSync(path.join(out, "index.html"), "utf8");
-const enIndex = fs.readFileSync(path.join(out, "en/index.html"), "utf8");
 const projects = fs.readFileSync(path.join(out, "projects.js"), "utf8");
 const growth = fs.readFileSync(path.join(out, "growth.js"), "utf8");
 const review = fs.readFileSync(path.join(out, "review/index.html"), "utf8");
 const reviewJs = fs.readFileSync(path.join(out, "review/review.js"), "utf8");
 
 must(!/name=["']robots["'][^>]*noindex/i.test(index), "Public production root cannot be noindex");
-must(!/name=["']robots["'][^>]*noindex/i.test(enIndex), "Public English portfolio page cannot be noindex");
+must(!fs.existsSync(path.join(out, "en")), "Retired English portfolio page must not be published");
 must(
   projects.includes('src="assets/projects/pr-home-scene.webp"') &&
     projects.includes('loading="eager" fetchpriority="high"'),
@@ -149,4 +147,4 @@ must(!fs.existsSync(path.join(out, "preview/pr36/index.html")), "Retired KV / D7
 for (const name of ["M3_KV_16x9.png", "M3_KV_4x5.png", "M3_KV_9x16.png"]) {
   must(!fs.existsSync(path.join(out, "assets/projects", name)), "Unapproved R8 visual published: " + name);
 }
-console.log("PUBLIC_ROOT_RELEASE_PASS: qa-free; SHA-256 privacy gate passed; CN + EN roots parity verified; assets and redirects intact");
+console.log("PUBLIC_ROOT_RELEASE_PASS: qa-free; SHA-256 privacy gate passed; CN root parity verified; assets and redirects intact");

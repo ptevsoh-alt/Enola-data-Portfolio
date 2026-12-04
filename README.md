@@ -5,7 +5,6 @@ Official portfolio hosted at [ptevsoh-alt.github.io/Enola-data-Portfolio](https:
 ## Entry Points
 
 - [Portfolio home (中文)](https://ptevsoh-alt.github.io/Enola-data-Portfolio/)
-- [Portfolio home (English)](https://ptevsoh-alt.github.io/Enola-data-Portfolio/en/)
 - [Social Growth & Team Management](https://ptevsoh-alt.github.io/Enola-data-Portfolio/#/case/social/social-data-decisions)
 - [Brand Positioning & PMM — M3](https://ptevsoh-alt.github.io/Enola-data-Portfolio/#/case/gtm/gtm-positioning-decision)
 - [Campaign Strategy & Cross-Channel Execution](https://ptevsoh-alt.github.io/Enola-data-Portfolio/#/case/gtm/campaign-architecture)

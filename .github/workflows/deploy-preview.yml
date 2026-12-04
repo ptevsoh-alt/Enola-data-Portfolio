@@ -11,7 +11,7 @@ on:
         description: "Source branch, tag, or commit SHA from ptevsoh-alt/Enola-data"
         required: false
         type: string
-        default: "ad391cc2912adfef9b7237aef0dc1b8f104e8a9b"
+        default: "05c84a46406ca2a9e6bea180f592418f12ec3f57"
 
 # GitHub Pages project site is served from:
 # https://ptevsoh-alt.github.io/Enola-data-Portfolio/
@@ -35,7 +35,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: ptevsoh-alt/Enola-data
-          ref: ${{ inputs.source_ref || 'ad391cc2912adfef9b7237aef0dc1b8f104e8a9b' }}
+          ref: ${{ inputs.source_ref || '05c84a46406ca2a9e6bea180f592418f12ec3f57' }}
           ssh-key: ${{ secrets.ENOLA_DATA_DEPLOY_KEY }}
           path: source
           persist-credentials: false
@@ -57,7 +57,7 @@ jobs:
           npm ci
           npm test
           test -f site/index.html
-          test -f site/en/index.html
+          test ! -e site/en
           test -f site/review/index.html
           test -f site/.nojekyll
 
@@ -93,7 +93,7 @@ jobs:
           PY
           test ! -e public/qa
           test -f public/.nojekyll
-          test -f public/en/index.html
+          test ! -e public/en
           test -f public/review/index.html
           test -f public/assets/video/creator-staircase-7s.mp4
           test -f public/assets/video/creator-livingroom-7s.mp4
@@ -129,6 +129,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy sanitized portfolio root (CN + EN + video cases)
+      - name: Deploy sanitized portfolio root (CN + video cases)
         id: deployment
         uses: actions/deploy-pages@v4
