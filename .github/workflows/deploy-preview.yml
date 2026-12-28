@@ -11,7 +11,7 @@ on:
         description: "Source branch, tag, or commit SHA from ptevsoh-alt/Enola-data"
         required: false
         type: string
-        default: "122024099ece3e7dcdd8dc9549d0e5082ac30372"
+        default: "61e9aadf81572d2d3df66f2a2ed0a2996bc3bf5b"
 
 # GitHub Pages project site is served from:
 # https://ptevsoh-alt.github.io/Enola-data-Portfolio/
@@ -35,7 +35,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: ptevsoh-alt/Enola-data
-          ref: ${{ inputs.source_ref || '122024099ece3e7dcdd8dc9549d0e5082ac30372' }}
+          ref: ${{ inputs.source_ref || '61e9aadf81572d2d3df66f2a2ed0a2996bc3bf5b' }}
           ssh-key: ${{ secrets.ENOLA_DATA_DEPLOY_KEY }}
           path: source
           persist-credentials: false
@@ -56,10 +56,10 @@ jobs:
         run: |
           npm ci
           npm test
-          test -f site/index.html
-          test ! -e site/en
-          test -f site/review/index.html
-          test -f site/.nojekyll
+          test -f dist/index.html
+          test ! -e dist/en
+          test -f dist/review/index.html
+          test -f dist/.nojekyll
 
       - name: Install CJK fonts for accurate Chinese layout validation
         run: |
@@ -77,7 +77,7 @@ jobs:
       - name: Assemble sanitized public root and retired-preview redirects
         run: |
           mkdir -p public
-          cp -a source/site/. public/
+          cp -a source/dist/. public/
           python3 - <<'PY'
           from pathlib import Path
           for slug in ('pr32', 'pr33', 'pr37'):
@@ -87,8 +87,8 @@ jobs:
                   '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
                   '<meta name="robots" content="noindex,nofollow">'
                   '<meta http-equiv="refresh" content="0;url=../../">'
-                  '<title>璇锋煡鐪嬫渶鏂扮増浣滃搧闆?/title></head><body>'
-                  '<p>鍘嗗彶棰勮宸插綊妗ｏ紝璇疯闂?a href="../../">鏈€鏂颁綔鍝侀泦</a>銆?/p>'
+                  '<title>黄文琳作品集</title></head><body>'
+                  '<p><a href="../../">打开最新作品集</a></p>'
                   '</body></html>\n', encoding='utf-8')
           PY
           test ! -e public/qa
@@ -114,6 +114,7 @@ jobs:
       - name: Gate final production root content before release
         run: |
           node scripts/verify-public-root-release.cjs
+          node scripts/check-edition.cjs
 
       - name: Upload GitHub Pages artifact
         if: github.event_name != 'pull_request'
