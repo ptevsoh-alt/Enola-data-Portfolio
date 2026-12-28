@@ -10,7 +10,9 @@ const chrome = [process.env.CHROME_BIN, "google-chrome", "chromium"]
   .filter(Boolean)
   .find((cmd) => spawnSync(cmd, ["--version"]).status === 0);
 assert(chrome, "Chrome required");
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), "edition-"));
+// On Actions the runner owns cleanup of its job-scoped temp directory.
+const runnerTemp = process.env.GITHUB_ACTIONS && process.env.RUNNER_TEMP;
+const dir = fs.mkdtempSync(path.join(runnerTemp || os.tmpdir(), "edition-"));
 const proc = spawn(
   chrome,
   [
@@ -50,10 +52,11 @@ proc.stdio[4].on("data", (part) => {
     else client.resolve(result);
   }
 });
-proc.on("exit", () => {
+proc.on("close", () => {
+  clearTimeout(timer);
   for (const client of pending.values())
     client.reject(new Error("Chrome closed early"));
-  fs.rmSync(dir, { recursive: true, force: true, maxRetries: 4 });
+  if (!runnerTemp) fs.rmSync(dir, { recursive: true, force: true, maxRetries: 10 });
 });
 async function measure(route) {
   location.hash = "#/" + route;
@@ -140,6 +143,6 @@ check()
     process.exitCode = 1;
   })
   .finally(() => {
-    clearTimeout(timer);
-    proc.kill();
+    if (proc.exitCode === null && !proc.signalCode)
+      call("Browser.close").catch(() => proc.kill());
   });
