@@ -11,7 +11,7 @@ on:
         description: "Source branch, tag, or commit SHA from ptevsoh-alt/Enola-data"
         required: false
         type: string
-        default: "fded83fb23cb844a312ffbf89992230314f9bee2"
+        default: "ad2af5875a772bacefbb922bbe6441a069f293c2"
 
 # GitHub Pages project site is served from:
 # https://ptevsoh-alt.github.io/Enola-data-Portfolio/
@@ -35,7 +35,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: ptevsoh-alt/Enola-data
-          ref: ${{ inputs.source_ref || 'fded83fb23cb844a312ffbf89992230314f9bee2' }}
+          ref: ${{ inputs.source_ref || 'ad2af5875a772bacefbb922bbe6441a069f293c2' }}
           ssh-key: ${{ secrets.ENOLA_DATA_DEPLOY_KEY }}
           path: source
           persist-credentials: false
