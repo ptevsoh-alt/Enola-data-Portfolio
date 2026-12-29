@@ -100,8 +100,16 @@ for(const metric of ["b2b-sales", "amazon-cvr", "amazon-profit-margin", "amazon-
   must(!payload.includes('"'+metric+'"'), "Older metric in release");
 }
 const manifest = JSON.parse(fs.readFileSync(path.join(srcRoot,"PUBLIC_ASSETS.json"),"utf8"));
-const approved = manifest.filter(({file})=>/^assets\/(?:favicon\.svg|(?:projects|video)\/[\w.-]+)$/.test(file));
-must(approved.filter(({file})=>file.endsWith(".mp4")).length===17, "Unexpected local film inventory");
+const excerpts = new Set([
+  "assets/video/product-demo-dual-disc-cleaning-16x9-12s.mp4",
+  "assets/video/creator-staircase-7s.mp4",
+  "assets/video/creator-livingroom-7s.mp4",
+]);
+for (const file of excerpts) {
+  must(!fs.existsSync(path.join(out,file)), "Excerpt in the public release: "+file);
+}
+const approved = manifest.filter(({file})=>!excerpts.has(file)).filter(({file})=>/^assets\/(?:favicon\.svg|(?:projects|video)\/[\w.-]+)$/.test(file));
+must(approved.filter(({file})=>file.endsWith(".mp4")).length===14, "Unexpected local film inventory");
 for(const {file,sha256} of approved) {
   const target=path.join(out,file);
   must(fs.existsSync(target), "Missing media: "+file);
@@ -116,8 +124,8 @@ for (const rel of [
   "assets/video/m3-dining-scene.mp4",
   "assets/video/family-morning-m3.mp4",
   "assets/video/v1-home-motion.mp4",
-  "assets/video/creator-staircase-7s.mp4",
-  "assets/video/creator-livingroom-7s.mp4",
+  "assets/video/m3-demonstration-16x9-tail-neutral.mp4",
+  "assets/video/creator-home-demo-1080p.mp4",
   "assets/video/thanksgiving-tvc.mp4",
   "assets/video/christmas-tvc.mp4",
   "assets/video/v1-cordless-demo-4x5-tail-neutral.mp4",

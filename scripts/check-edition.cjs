@@ -131,7 +131,7 @@ async function check() {
       if (route === "home") assert.equal(m.totals, 3);
       if (route === "data") assert.equal(m.markets, 5);
       if (route.startsWith("case/")) assert(m.project);
-      if (route === "work") assert.equal(m.works, 30);
+      if (route === "work") assert.equal(m.works, 28);
     }
     console.log("Portfolio layout passed at " + width);
   }

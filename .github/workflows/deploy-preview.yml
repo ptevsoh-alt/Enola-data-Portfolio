@@ -11,7 +11,7 @@ on:
         description: "Source branch, tag, or commit SHA from ptevsoh-alt/Enola-data"
         required: false
         type: string
-        default: "ef860c4ab90e2427e09f872c1fe3600b19747bf9"
+        default: "ecafdeed23b6cc9c69b38fdbc4b4af79be88b120"
 
 # GitHub Pages project site is served from:
 # https://ptevsoh-alt.github.io/Enola-data-Portfolio/
@@ -35,7 +35,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: ptevsoh-alt/Enola-data
-          ref: ${{ inputs.source_ref || 'ef860c4ab90e2427e09f872c1fe3600b19747bf9' }}
+          ref: ${{ inputs.source_ref || 'ecafdeed23b6cc9c69b38fdbc4b4af79be88b120' }}
           ssh-key: ${{ secrets.ENOLA_DATA_DEPLOY_KEY }}
           path: source
           persist-credentials: false
@@ -95,8 +95,12 @@ jobs:
           test -f public/.nojekyll
           test ! -e public/en
           test -f public/review/index.html
-          test -f public/assets/video/creator-staircase-7s.mp4
-          test -f public/assets/video/creator-livingroom-7s.mp4
+          test ! -e public/assets/video/creator-staircase-7s.mp4
+          test ! -e public/assets/video/creator-livingroom-7s.mp4
+          test ! -e public/assets/video/product-demo-dual-disc-cleaning-16x9-12s.mp4
+          test -f public/assets/video/creator-home-demo-1080p.mp4
+          test -f public/assets/video/m3-demonstration-16x9-tail-neutral.mp4
+          test -f public/assets/video/m3-dining-scene.mp4
           test -f public/assets/video/thanksgiving-tvc.mp4
           test -f public/assets/video/christmas-tvc.mp4
           test ! -e public/preview/pr32/projects.js
