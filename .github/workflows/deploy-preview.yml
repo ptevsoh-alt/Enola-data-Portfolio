@@ -11,7 +11,7 @@ on:
         description: "Source branch, tag, or commit SHA from ptevsoh-alt/Enola-data"
         required: false
         type: string
-        default: "47a6c2115be69da4bcb9209a58c2b10ba38859e8"
+        default: "fded83fb23cb844a312ffbf89992230314f9bee2"
 
 # GitHub Pages project site is served from:
 # https://ptevsoh-alt.github.io/Enola-data-Portfolio/
