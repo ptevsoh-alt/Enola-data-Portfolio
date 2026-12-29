@@ -6,7 +6,7 @@ Official portfolio hosted at [ptevsoh-alt.github.io/Enola-data-Portfolio](https:
 
 - [Portfolio home (中文)](https://ptevsoh-alt.github.io/Enola-data-Portfolio/)
 - [Integrated campaigns](https://ptevsoh-alt.github.io/Enola-data-Portfolio/#/case/imc)
-- [M3 product launch](https://ptevsoh-alt.github.io/Enola-data-Portfolio/#/case/gtm)
+- [M3 product marketing](https://ptevsoh-alt.github.io/Enola-data-Portfolio/#/case/pmm)
 - [Brand communications](https://ptevsoh-alt.github.io/Enola-data-Portfolio/#/case/brand)
 - [Social and community](https://ptevsoh-alt.github.io/Enola-data-Portfolio/#/case/social)
 - [Exhibition production](https://ptevsoh-alt.github.io/Enola-data-Portfolio/#/case/expo)
