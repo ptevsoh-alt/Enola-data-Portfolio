@@ -101,7 +101,7 @@ for(const metric of ["b2b-sales", "amazon-cvr", "amazon-profit-margin", "amazon-
 }
 const manifest = JSON.parse(fs.readFileSync(path.join(srcRoot,"PUBLIC_ASSETS.json"),"utf8"));
 const approved = manifest.filter(({file})=>/^assets\/(?:favicon\.svg|(?:projects|video)\/[\w.-]+)$/.test(file));
-must(approved.filter(({file})=>file.endsWith(".mp4")).length===14, "Unexpected local film inventory");
+must(approved.filter(({file})=>file.endsWith(".mp4")).length===17, "Unexpected local film inventory");
 for(const {file,sha256} of approved) {
   const target=path.join(out,file);
   must(fs.existsSync(target), "Missing media: "+file);
@@ -113,6 +113,9 @@ for(const name of fs.readdirSync(out,{recursive:true})) {
   must(stat.isDirectory() || (stat.isFile() && allow.has(name)), "Unexpected public file: "+name);
 }
 for (const rel of [
+  "assets/video/m3-dining-scene.mp4",
+  "assets/video/family-morning-m3.mp4",
+  "assets/video/v1-home-motion.mp4",
   "assets/video/creator-staircase-7s.mp4",
   "assets/video/creator-livingroom-7s.mp4",
   "assets/video/thanksgiving-tvc.mp4",
