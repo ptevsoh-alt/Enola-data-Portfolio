@@ -5,12 +5,14 @@ Official portfolio hosted at [ptevsoh-alt.github.io/Enola-data-Portfolio](https:
 ## Entry Points
 
 - [Portfolio home (中文)](https://ptevsoh-alt.github.io/Enola-data-Portfolio/)
-- [Social Growth & Team Management](https://ptevsoh-alt.github.io/Enola-data-Portfolio/#/case/social/social-data-decisions)
-- [Brand Positioning & PMM — M3](https://ptevsoh-alt.github.io/Enola-data-Portfolio/#/case/gtm/gtm-positioning-decision)
-- [Campaign Strategy & Cross-Channel Execution](https://ptevsoh-alt.github.io/Enola-data-Portfolio/#/case/gtm/campaign-architecture)
-- [Brand PR & Partnerships](https://ptevsoh-alt.github.io/Enola-data-Portfolio/#/case/brand/pr-project)
-- [Brand / Video / Paid-Creative / Lifecycle Projects](https://ptevsoh-alt.github.io/Enola-data-Portfolio/#/case/creative/video-projects)
-- [Recruiter Reading View](https://ptevsoh-alt.github.io/Enola-data-Portfolio/review/)
+- [Integrated campaigns](https://ptevsoh-alt.github.io/Enola-data-Portfolio/#/case/imc)
+- [M3 product launch](https://ptevsoh-alt.github.io/Enola-data-Portfolio/#/case/gtm)
+- [Brand communications](https://ptevsoh-alt.github.io/Enola-data-Portfolio/#/case/brand)
+- [Social and community](https://ptevsoh-alt.github.io/Enola-data-Portfolio/#/case/social)
+- [Exhibition production](https://ptevsoh-alt.github.io/Enola-data-Portfolio/#/case/expo)
+- [Creative team and creators](https://ptevsoh-alt.github.io/Enola-data-Portfolio/#/case/team)
+- [Team results](https://ptevsoh-alt.github.io/Enola-data-Portfolio/#/data)
+- [Gallery](https://ptevsoh-alt.github.io/Enola-data-Portfolio/#/work)
 
 ## Analytics
 
@@ -18,4 +20,4 @@ Official portfolio hosted at [ptevsoh-alt.github.io/Enola-data-Portfolio](https:
 
 ## Deployment
 
-Pushes to `main` run [`.github/workflows/deploy-preview.yml`](.github/workflows/deploy-preview.yml), which checks out the pinned release commit via a read-only deploy key (`secrets.ENOLA_DATA_DEPLOY_KEY`), runs `npm ci && npm test`, validates desktop (1440px) and mobile (390px) layouts in Chrome, runs `scripts/verify-public-root-release.cjs`, and deploys the `site/` output to GitHub Pages.
+Pushes to `main` run [`.github/workflows/deploy-preview.yml`](.github/workflows/deploy-preview.yml), which checks out the pinned release commit via a read-only deploy key (`secrets.ENOLA_DATA_DEPLOY_KEY`), runs `npm ci && npm test`, validates desktop (1440px) and mobile (390px) layouts in Chrome, runs `scripts/verify-public-root-release.cjs`, and deploys the `dist/` output to GitHub Pages.

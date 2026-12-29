@@ -10,7 +10,7 @@ const assert = require("node:assert/strict");
 
 const root = path.resolve(__dirname, "..");
 const srcRoot = path.join(root, "source");
-const src = path.join(srcRoot, "site");
+const src = path.join(srcRoot, "dist");
 const out = path.join(root, "public");
 const must = (cond, label) => assert.ok(cond, label);
 
@@ -21,14 +21,12 @@ must(!fs.existsSync(path.join(out, "qa")), "Forbidden qa/ directory present in p
 // 2. Source-to-public byte parity for core portfolio pages
 const requiredFiles = [
   "index.html",
-  "editorial-motion.css",
-  "editorial-motion.js",
-  "projects.js",
-  "growth.js",
-  "data.js",
-  "growth.css",
+  "portfolio.js",
+  "portfolio.css",
+  "content.js",
   "review/index.html",
-  "review/review.js",
+  "robots.txt",
+  ".nojekyll",
 ];
 for (const rel of requiredFiles) {
   const a = path.join(src, rel);
@@ -79,50 +77,40 @@ for (const file of textAssets) {
 }
 
 const index = fs.readFileSync(path.join(out, "index.html"), "utf8");
-const projects = fs.readFileSync(path.join(out, "projects.js"), "utf8");
-const growth = fs.readFileSync(path.join(out, "growth.js"), "utf8");
+const app = fs.readFileSync(path.join(out, "portfolio.js"), "utf8");
+const payload = fs.readFileSync(path.join(out, "content.js"), "utf8");
 const review = fs.readFileSync(path.join(out, "review/index.html"), "utf8");
-const reviewJs = fs.readFileSync(path.join(out, "review/review.js"), "utf8");
-
 must(!/name=["']robots["'][^>]*noindex/i.test(index), "Public production root cannot be noindex");
-must(!fs.existsSync(path.join(out, "en")), "Retired English portfolio page must not be published");
-must(
-  projects.includes('src="assets/projects/pr-home-scene.webp"') &&
-    projects.includes('loading="eager" fetchpriority="high"'),
-  "Original PR image not prioritized for display",
-);
-
-for (const id of [
-  'id="launch-knowledge-loop"',
-  'id="m3-knowledge-loop"',
-  'id="gtm-positioning-decision"',
-  'id="pr-strategy-overview"',
-  'id="video-brand-positioning"',
-]) {
-  must(projects.includes(id), "Merged final case is missing: " + id);
+must(review.includes("noindex,nofollow") && review.includes('base href="../"'), "Review entry should use canonical assets");
+for (const page of [index,review]) {
+  for(const dep of ["content.js","portfolio.js","portfolio.css"])
+    must(page.includes('"'+dep+'"'), "Missing application dependency: "+dep);
 }
-for (const outdated of [
-  'id="m3-campaign-kv"',
-  'id="launch-d7-d30"',
-  "D+7 / EARLY SIGNAL",
-  "D+30 / BUSINESS REVIEW",
-  'class="m3-kv-showcase"',
-]) {
-  must(!projects.includes(outdated), "Discontinued case still in public root: " + outdated);
+for (const item of ["en","projects.js","data.js","app.js","growth.js","assets/evidence"]) {
+  must(!fs.existsSync(path.join(out,item)), "Legacy material in edition: " + item);
 }
-for (const uri of ["m3-campaign-kv", "launch-d7-d30"]) {
-  must(!growth.includes('href="#/case/gtm/' + uri + '"'), "Deprecated link in public navigation: " + uri);
-  must(!review.includes("#/case/gtm/" + uri), "Deprecated link in recruiter review: " + uri);
+for (const id of ["launch-knowledge-loop", "gtm-positioning-decision", "pr-strategy-overview", "fathers-day-calendar", "social-data-decisions", "expo-project", "operations-control"]) {
+  must(app.includes('"'+id+'"'), "Missing project section: "+id);
 }
-must(review.includes("#/case/gtm/launch-knowledge-loop"), "Recruiter review must link to Knowledge Loop");
-must(growth.includes("海外 B2B 项目 · 历史 Facebook 账号"), "Anonymized B2B label not deployed");
-must(reviewJs.includes("AI 辅助") || reviewJs.includes("产品局部图"), "Visual attribution note missing in review gallery");
-
+must(app.includes("AI 辅助"), "Missing production credits");
 for (const videoId of ["1xuDMGJbNw4RZt9nBuyLkjy7Hl6MZZm6y", "15m5TOYZh90NUqTmSbHget8BJbeBEhLKE"]) {
-  must(!projects.includes(videoId) && !review.includes(videoId), "Unredacted raw brand end-card link is public: " + videoId);
+  for(const file of textAssets) must(!fs.readFileSync(file, "utf8").includes(videoId), "Unapproved video reference");
 }
-for (const id of ["m3-launch-tvc", "m3-new-release", "m3-social-comparison", "m3-rhythm-creative", "m3-demonstration", "m3-asmr", "v1-cordless-demo"]) {
-  must(projects.includes('data-portfolio-video="' + id + '"') && review.includes('data-portfolio-video="' + id + '"'), "New portfolio film not deployed: " + id);
+for(const metric of ["b2b-sales", "amazon-cvr", "amazon-profit-margin", "amazon-sales"]) {
+  must(!payload.includes('"'+metric+'"'), "Older metric in release");
+}
+const manifest = JSON.parse(fs.readFileSync(path.join(srcRoot,"PUBLIC_ASSETS.json"),"utf8"));
+const approved = manifest.filter(({file})=>/^assets\/(?:favicon\.svg|(?:projects|video)\/[\w.-]+)$/.test(file));
+must(approved.filter(({file})=>file.endsWith(".mp4")).length===14, "Unexpected local film inventory");
+for(const {file,sha256} of approved) {
+  const target=path.join(out,file);
+  must(fs.existsSync(target), "Missing media: "+file);
+  assert.equal(crypto.createHash("sha256").update(fs.readFileSync(target)).digest("hex"),sha256,file);
+}
+const allow = new Set([...requiredFiles,...approved.map(a=>a.file), ...["pr32","pr33","pr37"].map(id=>"preview/"+id+"/index.html")]);
+for(const name of fs.readdirSync(out,{recursive:true})) {
+  const stat=fs.lstatSync(path.join(out,name));
+  must(stat.isDirectory() || (stat.isFile() && allow.has(name)), "Unexpected public file: "+name);
 }
 for (const rel of [
   "assets/video/creator-staircase-7s.mp4",
