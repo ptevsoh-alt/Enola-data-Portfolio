@@ -75,7 +75,9 @@ async function measure(route) {
     overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     totals: main.querySelectorAll(".quick dd").length,
     signals: main.querySelectorAll("#results .score [data-indicator]").length,
-    financialDetails: !!main.querySelector(".ledger,.mix,.budget-view,.forecast,.scenarios"),
+    regions: main.querySelectorAll(".ledger tbody tr").length,
+    costDetails: !!main.querySelector(".expense,.mix,.budget-view,.forecast,.scenarios") ||
+      (route === "data" && /广告|预算|费比|投放|TACOS/i.test(main.textContent)),
     project: !!main.querySelector(".lead .result"),
     works: main.querySelectorAll("[data-media]").length,
   };
@@ -130,8 +132,11 @@ async function check() {
         route + " at " + width + "px",
       );
       if (route === "home") assert.equal(m.totals, 3);
-      assert(!m.financialDetails, "Detailed financial breakdown on " + route);
-      if (route === "data") assert.equal(m.signals, 6);
+      assert(!m.costDetails, "Advertising cost details on " + route);
+      if (route === "data") {
+        assert.equal(m.signals, 19);
+        assert.equal(m.regions, 5);
+      }
       if (route.startsWith("case/")) assert(m.project);
       if (route === "work") assert.equal(m.works, 28);
     }
