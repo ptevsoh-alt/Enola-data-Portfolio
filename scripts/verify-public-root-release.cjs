@@ -82,9 +82,11 @@ const payload = fs.readFileSync(path.join(out, "content.js"), "utf8");
 const review = fs.readFileSync(path.join(out, "review/index.html"), "utf8");
 must(!/name=["']robots["'][^>]*noindex/i.test(index), "Public production root cannot be noindex");
 must(review.includes("noindex,nofollow") && review.includes('base href="../"'), "Review entry should use canonical assets");
+const styles = fs.readFileSync(path.join(out, "portfolio.css"), "utf8");
 for (const page of [index,review]) {
-  for(const dep of ["content.js","portfolio.js","portfolio.css"])
-    must(page.includes('"'+dep+'"'), "Missing application dependency: "+dep);
+  for (const [tag,contents] of [["script",payload],["script",app],["style",styles]]) {
+    must(contents.length > 0 && page.includes("<"+tag+">"+contents+"</"+tag+">"), "Bundled "+tag+" differs from verified asset");
+  }
 }
 for (const item of ["en","projects.js","data.js","app.js","growth.js","assets/evidence"]) {
   must(!fs.existsSync(path.join(out,item)), "Legacy material in edition: " + item);
