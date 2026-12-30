@@ -74,7 +74,8 @@ async function measure(route) {
     width: innerWidth,
     overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     totals: main.querySelectorAll(".quick dd").length,
-    markets: main.querySelectorAll(".mix dd").length,
+    signals: main.querySelectorAll("#results .score [data-indicator]").length,
+    financialDetails: !!main.querySelector(".ledger,.mix,.budget-view,.forecast,.scenarios"),
     project: !!main.querySelector(".lead .result"),
     works: main.querySelectorAll("[data-media]").length,
   };
@@ -109,7 +110,7 @@ async function check() {
     for (const route of [
       "home",
       "case/imc",
-      "case/gtm",
+      "case/pmm",
       "case/brand",
       "case/social",
       "case/team",
@@ -129,7 +130,8 @@ async function check() {
         route + " at " + width + "px",
       );
       if (route === "home") assert.equal(m.totals, 3);
-      if (route === "data") assert.equal(m.markets, 5);
+      assert(!m.financialDetails, "Detailed financial breakdown on " + route);
+      if (route === "data") assert.equal(m.signals, 6);
       if (route.startsWith("case/")) assert(m.project);
       if (route === "work") assert.equal(m.works, 28);
     }
